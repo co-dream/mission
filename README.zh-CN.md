@@ -4,6 +4,8 @@
 
 Mission 是供 Codex、Claude Code 和 Antigravity 使用的 Skill。你在对话中说明要完成的工作，Mission 会列出修改范围、验收条件和停止条件。你确认方案后，它才执行，并在交付时列出结果、证据和未完成的项目。
 
+> **写在前面**：Mission 是向 [Lauren Tan（`@poteto`）](https://github.com/poteto) 和她的 [pstack](https://github.com/cursor/plugins/tree/main/pstack) 致敬而写的作品——她对结构化 AI 工作流的设计给了我很大启发。我本身并非专业软件工程师，这个 Skill 是在日常使用 AI 时边试边摸索做出来的，难免有不够专业或不够完善的地方，望大家多多包涵；也非常欢迎试用后提 Issue 指正或交流。
+
 [开始使用](#start) · [设置模型](#models) · [命令表](#commands) · [工作流程](#workflow) · [设置与恢复](#settings) · [MIT](LICENSE)
 
 <a id="start"></a>

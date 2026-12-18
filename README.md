@@ -4,6 +4,8 @@
 
 Mission is a skill for Codex, Claude Code and Antigravity. Describe the task in chat. Mission proposes what to change, how to check it and when to stop. Once you confirm the plan, it carries out the work and reports the results, evidence and remaining gaps.
 
+> **Author’s note:** Mission was built in tribute to [Lauren Tan (`@poteto`)](https://github.com/poteto) and her work on [pstack](https://github.com/cursor/plugins/tree/main/pstack), which inspired how I think about structured AI workflows. I am not a professional software engineer — this skill grew out of everyday hands-on trial and error. There will certainly be rough edges and unpolished design choices; thank you for your patience, and issues, critiques, or PRs are always welcome.
+
 [Get started](#start) · [Choose models](#models) · [Commands](#commands) · [Workflow](#workflow) · [Settings and recovery](#settings) · [MIT](LICENSE)
 
 <a id="start"></a>
