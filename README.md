@@ -8,6 +8,8 @@ Mission is a skill for Codex, Claude Code and Antigravity. Describe the task in 
 
 [Get started](#start) · [Choose models](#models) · [Commands](#commands) · [Workflow](#workflow) · [Settings and recovery](#settings) · [MIT](LICENSE)
 
+![Mission v2.4.0 Architecture and Staged Workflow](https://github.com/co-dream/mission/releases/download/v2.4.0/mission-architecture-x.png)
+
 <a id="start"></a>
 ## Get started
 

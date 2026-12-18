@@ -8,6 +8,8 @@ Mission 是供 Codex、Claude Code 和 Antigravity 使用的 Skill。你在对�
 
 [开始使用](#start) · [设置模型](#models) · [命令表](#commands) · [工作流程](#workflow) · [设置与恢复](#settings) · [MIT](LICENSE)
 
+![Mission v2.4.0 工作架构与流程图](https://github.com/co-dream/mission/releases/download/v2.4.0/mission-architecture-x.png)
+
 <a id="start"></a>
 ## 开始使用
 
