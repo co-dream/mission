@@ -1,0 +1,75 @@
+{
+  "host": "codex",
+  "layout": "native",
+  "version": "0.15.51",
+  "routes": {
+    "architect": {
+      "name": "architect",
+      "sha256": "817c246a698122b4388008c1ef55e0f68971d97c90388e88841429679a5a084d"
+    },
+    "arena": {
+      "name": "arena",
+      "sha256": "7a034ef9c36ddadb164cdbe32e31d49a40d1666c361ab448b74822dde08fec6d"
+    },
+    "blast-radius": {
+      "name": "blast-radius",
+      "sha256": "7c235fd25ac1f4ed92f2eab92658b5c674862f47f4c40f8b74cd2bd2a70e042c"
+    },
+    "figure-it-out": {
+      "name": "figure-it-out",
+      "sha256": "ccd9f3b1be0057b4320c0eba083c1c5a137a0f38fb2374d91483689f870096fd"
+    },
+    "how": {
+      "name": "how",
+      "sha256": "2900c7d28eca4784bd3da10971fa2e201eb3bb68d08b3b2c08eb610664ce0c2e"
+    },
+    "in-your-own-words": {
+      "name": "in-your-own-words",
+      "sha256": "0029048cb1e4b8b4da4e92288c12267eb58356e7d7ae5337a5633b5f750baa26"
+    },
+    "interrogate": {
+      "name": "interrogate",
+      "sha256": "4e8989ab3da4aee773ed57fe4968d043e02fd351eb8581ec7a7ec5d3f5d8b7e6"
+    },
+    "poteto-mode": {
+      "name": "poteto-mode",
+      "sha256": "a100cc2d97d2e60f03f7bf19702c81f60484698592ddd77be5367ab3894c8708"
+    },
+    "principle-attack-the-premise": {
+      "name": "principle-attack-the-premise",
+      "sha256": "947540bd5b0ab49a0da600758b6e7db573ff49b72af4becc9dd40c0de46c80ec"
+    },
+    "principle-explain-the-number": {
+      "name": "principle-explain-the-number",
+      "sha256": "43bfa0647eefb990ebe12b6eb65633e846df7a8dfaf7b41b9b3e90bd0e7ebe7b"
+    },
+    "principle-fix-root-causes": {
+      "name": "principle-fix-root-causes",
+      "sha256": "aba85703edc5dee03bfa2b7eaa4b3d6b2ecb37b56746e8c4fcbef2f496cb925a"
+    },
+    "principle-guard-the-context-window": {
+      "name": "principle-guard-the-context-window",
+      "sha256": "5a1c12f0a19aec030930d1f440acb5056a2fdbd8236c812064bc78660486f4dd"
+    },
+    "principle-outcome-oriented-execution": {
+      "name": "principle-outcome-oriented-execution",
+      "sha256": "bfa3c2e4da8788524bdfa2848cec48022cd22a51a72126cc5487468d643afdd6"
+    },
+    "reframe": {
+      "name": "reframe",
+      "sha256": "e7a8d14ece3f61c2b066e3e260a79fc6255912a22b1e1f50c2937428c8988d67"
+    },
+    "show-me-your-work": {
+      "name": "show-me-your-work",
+      "sha256": "14704dedf485c13e16f679b2c303d30a2225c01093b909b899d0e1bbead0d868"
+    },
+    "tdd": {
+      "name": "tdd",
+      "sha256": "972f3062bbeec2dfce6d1aa209492f5764de3e2cf7513c439ce4c6d50d4cf366"
+    },
+    "why": {
+      "name": "why",
+      "sha256": "926fff854060fc02f399624dbc57c0a201b28015c8f8219c9e48b26c85e5601f"
+    }
+  }
+}

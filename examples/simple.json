@@ -1,0 +1,41 @@
+{
+  "project": ".",
+  "host": "codex",
+  "model": "unknown",
+  "effort": "unknown",
+  "category": "general",
+  "runtime": "sample",
+  "difficulty": "simple",
+  "public_data": false,
+  "requires": [
+    "read"
+  ],
+  "candidates": [
+    {
+      "host": "codex",
+      "model": "gpt-large",
+      "effort": "low",
+      "tools": [
+        "read"
+      ],
+      "available": true,
+      "permitted": true,
+      "quota_ok": true,
+      "budget_ok": true,
+      "economy": 20
+    },
+    {
+      "host": "codex",
+      "model": "gpt-small",
+      "effort": "low",
+      "tools": [
+        "read"
+      ],
+      "available": true,
+      "permitted": true,
+      "quota_ok": true,
+      "budget_ok": true,
+      "economy": 90
+    }
+  ]
+}

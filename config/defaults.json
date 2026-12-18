@@ -1,0 +1,19 @@
+{
+  "mode": "smart",
+  "preference": "balanced",
+  "manual": null,
+  "learning": true,
+  "share": false,
+  "public_data": false,
+  "updates": false,
+  "weights": [
+    55,
+    15,
+    10,
+    10,
+    10
+  ],
+  "cost_display": "off",
+  "pstack_mode": "auto",
+  "pstack": null
+}

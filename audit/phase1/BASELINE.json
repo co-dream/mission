@@ -1,0 +1,657 @@
+{
+  "commit": "1d1e8a4b7be075c4323187eaa9e80e08d4bc7eb3",
+  "tree": "3120b42aae37a1d2cf9861e3ca89bf66d620bf0c",
+  "python": "3.14.3",
+  "groups": {
+    "root": {
+      "files": 10,
+      "bytes": 17737,
+      "chars": 15986,
+      "lines": 311,
+      "nonblank": 215
+    },
+    "benchmarks": {
+      "files": 18,
+      "bytes": 56938,
+      "chars": 56920,
+      "lines": 1149,
+      "nonblank": 1031,
+      "sloc": 917,
+      "functions": 43,
+      "branches": 141
+    },
+    "config": {
+      "files": 1,
+      "bytes": 227,
+      "chars": 227,
+      "lines": 17,
+      "nonblank": 17
+    },
+    "core/SKILL.md": {
+      "files": 1,
+      "bytes": 3905,
+      "chars": 3893,
+      "lines": 22,
+      "nonblank": 15
+    },
+    "core/references": {
+      "files": 24,
+      "bytes": 53408,
+      "chars": 31239,
+      "lines": 420,
+      "nonblank": 274
+    },
+    "core/scripts": {
+      "files": 16,
+      "bytes": 138774,
+      "chars": 138071,
+      "lines": 3058,
+      "nonblank": 2752,
+      "sloc": 2699,
+      "functions": 144,
+      "branches": 632
+    },
+    "docs": {
+      "files": 11,
+      "bytes": 27749,
+      "chars": 17330,
+      "lines": 294,
+      "nonblank": 197
+    },
+    "examples": {
+      "files": 2,
+      "bytes": 1155,
+      "chars": 1155,
+      "lines": 50,
+      "nonblank": 47
+    },
+    "installer": {
+      "files": 1,
+      "bytes": 7603,
+      "chars": 7603,
+      "lines": 192,
+      "nonblank": 172,
+      "sloc": 171,
+      "functions": 8,
+      "branches": 43
+    },
+    "platforms": {
+      "files": 3,
+      "bytes": 908,
+      "chars": 908,
+      "lines": 18,
+      "nonblank": 15
+    },
+    "tests": {
+      "files": 13,
+      "bytes": 74434,
+      "chars": 74324,
+      "lines": 1456,
+      "nonblank": 1325,
+      "test_methods": 80,
+      "sloc": 1317,
+      "functions": 114,
+      "branches": 61
+    }
+  },
+  "total": {
+    "files": 100,
+    "bytes": 382838,
+    "chars": 347656,
+    "lines": 6987,
+    "nonblank": 6060,
+    "sloc": 5104,
+    "functions": 309,
+    "branches": 877,
+    "test_methods": 80
+  },
+  "largest_core_functions": [
+    [
+      364,
+      "core/scripts/mission.py",
+      "main",
+      114
+    ],
+    [
+      75,
+      "core/scripts/ranking.py",
+      "rank",
+      157
+    ],
+    [
+      63,
+      "core/scripts/billing.py",
+      "native",
+      72
+    ],
+    [
+      62,
+      "core/scripts/billing.py",
+      "receipt",
+      300
+    ],
+    [
+      56,
+      "core/scripts/billing.py",
+      "verify_usage",
+      242
+    ],
+    [
+      53,
+      "core/scripts/execution.py",
+      "host_run",
+      221
+    ],
+    [
+      50,
+      "core/scripts/native_events.py",
+      "observe",
+      7
+    ],
+    [
+      47,
+      "core/scripts/coach.py",
+      "closing_report",
+      323
+    ],
+    [
+      47,
+      "core/scripts/billing.py",
+      "codex_identity",
+      164
+    ],
+    [
+      44,
+      "core/scripts/features.py",
+      "impact",
+      22
+    ],
+    [
+      40,
+      "core/scripts/release.py",
+      "manage",
+      183
+    ],
+    [
+      40,
+      "core/scripts/explore.py",
+      "explore",
+      5
+    ]
+  ],
+  "core_imports": [
+    [
+      "core/scripts/billing.py",
+      "core/scripts/prices.py"
+    ],
+    [
+      "core/scripts/coach.py",
+      "core/scripts/billing.py"
+    ],
+    [
+      "core/scripts/coach.py",
+      "core/scripts/preferences.py"
+    ],
+    [
+      "core/scripts/coach.py",
+      "core/scripts/prices.py"
+    ],
+    [
+      "core/scripts/coach.py",
+      "core/scripts/ranking.py"
+    ],
+    [
+      "core/scripts/execution.py",
+      "core/scripts/evidence.py"
+    ],
+    [
+      "core/scripts/features.py",
+      "core/scripts/evidence.py"
+    ],
+    [
+      "core/scripts/hosts.py",
+      "core/scripts/preferences.py"
+    ],
+    [
+      "core/scripts/hosts.py",
+      "core/scripts/release.py"
+    ],
+    [
+      "core/scripts/mission.py",
+      "core/scripts/billing.py"
+    ],
+    [
+      "core/scripts/mission.py",
+      "core/scripts/coach.py"
+    ],
+    [
+      "core/scripts/mission.py",
+      "core/scripts/context_guard.py"
+    ],
+    [
+      "core/scripts/mission.py",
+      "core/scripts/evidence.py"
+    ],
+    [
+      "core/scripts/mission.py",
+      "core/scripts/execution.py"
+    ],
+    [
+      "core/scripts/mission.py",
+      "core/scripts/features.py"
+    ],
+    [
+      "core/scripts/mission.py",
+      "core/scripts/native_events.py"
+    ],
+    [
+      "core/scripts/mission.py",
+      "core/scripts/preferences.py"
+    ],
+    [
+      "core/scripts/mission.py",
+      "core/scripts/prices.py"
+    ],
+    [
+      "core/scripts/mission.py",
+      "core/scripts/ranking.py"
+    ],
+    [
+      "core/scripts/prices.py",
+      "core/scripts/preferences.py"
+    ],
+    [
+      "core/scripts/quality.py",
+      "core/scripts/evidence.py"
+    ],
+    [
+      "core/scripts/ranking.py",
+      "core/scripts/billing.py"
+    ],
+    [
+      "core/scripts/ranking.py",
+      "core/scripts/prices.py"
+    ],
+    [
+      "core/scripts/regression.py",
+      "core/scripts/features.py"
+    ],
+    [
+      "core/scripts/release.py",
+      "core/scripts/hosts.py"
+    ]
+  ],
+  "exact_body_matches": [],
+  "repeated_core_md_lines": [
+    [
+      [
+        "core/references/dispatch.md",
+        3
+      ],
+      [
+        "core/references/native.md",
+        3
+      ],
+      [
+        "core/references/recovery.md",
+        3
+      ],
+      [
+        "core/references/verification.md",
+        3
+      ]
+    ]
+  ],
+  "prompt_scenarios": {
+    "entry": {
+      "files": [
+        "core/SKILL.md"
+      ],
+      "chars": 3893,
+      "bytes": 3905
+    },
+    "help": {
+      "files": [
+        "core/SKILL.md",
+        "core/references/controls.md"
+      ],
+      "chars": 6733,
+      "bytes": 6759
+    },
+    "lite": {
+      "files": [
+        "core/SKILL.md",
+        "core/references/risk.md",
+        "core/references/routing.md",
+        "core/references/core.md",
+        "core/references/controls.md",
+        "core/references/learning.md",
+        "core/references/dispatch.md",
+        "core/references/native.md",
+        "core/references/verification.md",
+        "core/references/hosts.md",
+        "core/references/modes/lite.md"
+      ],
+      "chars": 19583,
+      "bytes": 29816
+    },
+    "full": {
+      "files": [
+        "core/SKILL.md",
+        "core/references/risk.md",
+        "core/references/routing.md",
+        "core/references/core.md",
+        "core/references/controls.md",
+        "core/references/learning.md",
+        "core/references/dispatch.md",
+        "core/references/native.md",
+        "core/references/verification.md",
+        "core/references/hosts.md",
+        "core/references/modes/full.md",
+        "core/references/contracts.md",
+        "core/references/execution.md",
+        "core/references/rc3.md",
+        "core/references/recovery.md",
+        "core/references/feature-map.md",
+        "core/references/test-quality.md"
+      ],
+      "chars": 27842,
+      "bytes": 45781
+    },
+    "all_core": {
+      "files": [
+        "core/SKILL.md",
+        "core/references/contracts.md",
+        "core/references/controls.md",
+        "core/references/core.md",
+        "core/references/cost.md",
+        "core/references/craft.md",
+        "core/references/dispatch.md",
+        "core/references/execution.md",
+        "core/references/feature-map.md",
+        "core/references/goal-expansion.md",
+        "core/references/hosts.md",
+        "core/references/learning.md",
+        "core/references/modes/full.md",
+        "core/references/modes/investigation.md",
+        "core/references/modes/lite.md",
+        "core/references/modes/research.md",
+        "core/references/modes/strategy.md",
+        "core/references/native.md",
+        "core/references/rc3.md",
+        "core/references/recovery.md",
+        "core/references/risk.md",
+        "core/references/routing.md",
+        "core/references/statechart.md",
+        "core/references/test-quality.md",
+        "core/references/verification.md"
+      ],
+      "chars": 35132,
+      "bytes": 57313
+    }
+  },
+  "history": [
+    {
+      "dataset": "dev01-20261215",
+      "host": "cc",
+      "phase": "PASS",
+      "retries": 1,
+      "known_platform_usd": "0.9589543999999998",
+      "billed_usd": null,
+      "state_sha256": "859533ab528612c376e0312918e66fd6fbcaabaf36af8bedbee2e9f990a9ae23",
+      "outside_refs": 5,
+      "unique_refs": 5,
+      "matching_copy": 5,
+      "stages": {
+        "native": {
+          "tools": 8,
+          "mcp": 0,
+          "compactions": 0,
+          "cumulative_usd": 0.9589543999999998,
+          "reported_tokens": {
+            "inputTokens": 42,
+            "outputTokens": 10260,
+            "cacheReadInputTokens": 567032,
+            "cacheCreationInputTokens": 102005
+          }
+        }
+      },
+      "cli_seconds": {}
+    },
+    {
+      "dataset": "dev01-20261215",
+      "host": "codex",
+      "phase": "PASS",
+      "retries": 1,
+      "known_platform_usd": null,
+      "billed_usd": null,
+      "state_sha256": "a9e4e00239e94403a314e3d2804957c57953b0746f094498f29c590d18dd719d",
+      "outside_refs": 5,
+      "unique_refs": 5,
+      "matching_copy": 5
+    },
+    {
+      "dataset": "dev01-20261215",
+      "host": "gemini",
+      "phase": "PASS",
+      "retries": 1,
+      "known_platform_usd": null,
+      "billed_usd": null,
+      "state_sha256": "1a323c579155c6fb166d606a131d2309d3dc3a128e13e9d6cfdff1bc3c659b52",
+      "outside_refs": 5,
+      "unique_refs": 5,
+      "matching_copy": 5
+    },
+    {
+      "dataset": "dev02",
+      "host": "cc",
+      "phase": "BLOCKED",
+      "retries": 1,
+      "known_platform_usd": "13.278252599999997",
+      "billed_usd": null,
+      "state_sha256": "de7640427c4f720e8405e8737705fdf2193f1b6f36be40346a46dc268777986e",
+      "outside_refs": 3,
+      "unique_refs": 3,
+      "matching_copy": 3,
+      "stages": {
+        "build": {
+          "tools": 774,
+          "mcp": 767,
+          "compactions": 1,
+          "cumulative_usd": 10.044201199999998,
+          "reported_tokens": {
+            "inputTokens": 11734,
+            "outputTokens": 6906,
+            "cacheReadInputTokens": 4052501,
+            "cacheCreationInputTokens": 1391181
+          }
+        },
+        "repair": {
+          "tools": 774,
+          "mcp": 767,
+          "compactions": 4,
+          "cumulative_usd": 13.278252599999997,
+          "reported_tokens": {
+            "inputTokens": 36485,
+            "outputTokens": 26591,
+            "cacheReadInputTokens": 14215413,
+            "cacheCreationInputTokens": 1497441
+          }
+        }
+      },
+      "cli_seconds": {
+        "build": 74.518,
+        "repair": 145.179
+      }
+    },
+    {
+      "dataset": "dev02",
+      "host": "codex",
+      "phase": "PASS",
+      "retries": 1,
+      "known_platform_usd": null,
+      "billed_usd": null,
+      "state_sha256": "a5a3c1a3d41affe9df7f429971b458d29ad905bbcfd1afd1eb1a33b2d51b4d19",
+      "outside_refs": 8,
+      "unique_refs": 8,
+      "matching_copy": 8
+    },
+    {
+      "dataset": "dev02",
+      "host": "gemini",
+      "phase": "PASS",
+      "retries": 1,
+      "known_platform_usd": null,
+      "billed_usd": null,
+      "state_sha256": "ac628d691c5de8a4ca18e5c18e87a47c088c37ed5d755dfbce5ee3fc1fbae858",
+      "outside_refs": 8,
+      "unique_refs": 8,
+      "matching_copy": 8
+    },
+    {
+      "dataset": "dev02-rc3",
+      "host": "cc",
+      "phase": "PASS",
+      "retries": 1,
+      "known_platform_usd": "0.5087282000000001",
+      "billed_usd": null,
+      "state_sha256": "9997f469ad5a518d59198d3ae82ace805b7f0291e17c3b34235c33dc58f73688",
+      "outside_refs": 8,
+      "unique_refs": 8,
+      "matching_copy": 8,
+      "stages": {
+        "build": {
+          "tools": 7,
+          "mcp": 0,
+          "compactions": 0,
+          "cumulative_usd": 0.2791408,
+          "reported_tokens": {
+            "inputTokens": 12,
+            "outputTokens": 2517,
+            "cacheReadInputTokens": 58329,
+            "cacheCreationInputTokens": 32561
+          }
+        },
+        "repair": {
+          "tools": 7,
+          "mcp": 0,
+          "compactions": 0,
+          "cumulative_usd": 0.37237280000000006,
+          "reported_tokens": {
+            "inputTokens": 24,
+            "outputTokens": 4723,
+            "cacheReadInputTokens": 145349,
+            "cacheCreationInputTokens": 37075
+          }
+        },
+        "review": {
+          "tools": 7,
+          "mcp": 0,
+          "compactions": 0,
+          "cumulative_usd": 0.5087282000000001,
+          "reported_tokens": {
+            "inputTokens": 32,
+            "outputTokens": 8076,
+            "cacheReadInputTokens": 209081,
+            "cacheCreationInputTokens": 46606
+          }
+        }
+      },
+      "cli_seconds": {
+        "build": 29.964,
+        "repair": 22.462,
+        "review": 33.911
+      }
+    }
+  ],
+  "verification": [
+    {
+      "command": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "code": 0,
+      "elapsed": 26.52,
+      "caught": 0,
+      "summary": ".............................................\n----------------------------------------------------------------------\nRan 80 tests in 26.059s\n\nOK\n"
+    },
+    {
+      "command": [
+        "benchmarks/mutate.py"
+      ],
+      "code": 0,
+      "elapsed": 15.51,
+      "caught": 13,
+      "summary": ""
+    }
+  ],
+  "probes": {
+    "cc_old_echo": "claude-demo",
+    "cc_without_echo": "rejected",
+    "gemini_old_echo": "gemini-demo",
+    "gemini_without_echo": "rejected",
+    "mock_plan_accepted_at_init": "R2",
+    "reviewer_a": "builder cannot review",
+    "reviewer_b": "accepted",
+    "reviewer_c": "invalid child transition",
+    "declared_one_repair_result": 2,
+    "pstack_routes": [
+      "architect",
+      "arena",
+      "blast-radius",
+      "figure-it-out",
+      "how",
+      "in-your-own-words",
+      "interrogate",
+      "poteto-mode",
+      "principle-attack-the-premise",
+      "principle-explain-the-number",
+      "principle-fix-root-causes",
+      "principle-guard-the-context-window",
+      "principle-outcome-oriented-execution",
+      "reframe",
+      "show-me-your-work",
+      "tdd",
+      "why"
+    ],
+    "method": {
+      "budget": "tests/test_gate.py Gate fixture; scope=local fixture, at most one repair; add max_retries=1; init, lock, retry reason fixture methods first and second, check retries. No actual dispatch.",
+      "role": "execution.child with phase C, builder a, one shared parent, reviewer started in order a b c, same round.",
+      "environment": "evidence.prepare with mode full, independent true, risk write and tests target 1 plus readback target ok, both env mock. Plan only.",
+      "echo": "billing.transcript_identity with two assistant text or PLANNER_RESPONSE rows, first old-ticket then new reply with no id, then last row alone. Helper only."
+    }
+  },
+  "method": {
+    "source": "git ls-tree -r and git cat-file --batch, raw Git blob SHA256, UTF-8 codepoints including LF",
+    "sloc": "Python physical lines touched by tokenize excluding comments, whitespace-only tokens and module/class/function docstrings, literal spans included",
+    "branches": "If, For, While, ExceptHandler and IfExp AST nodes. Not cyclomatic complexity.",
+    "clones": "Exact Python function body AST excluding locations. Function span >=4 lines. Not semantic equivalence.",
+    "repeated": "Stripped identical lines of >=35 codepoints within core Markdown only.",
+    "prompt": "Static file bundles counted once each. Excludes external pstack, mode choices not listed, shell and tool context. No tokenizer or live prompt measurement.",
+    "history": "Seven private gate state and cost pairs. File refs deduplicated within run. Only matching local descendants checked. Claude JSONL aggregates per last cumulative result of each CLI stage. No prompt contents.",
+    "actual_prompt_tokens": null,
+    "actual_subscription_debit": null
+  },
+  "dispositions": {
+    "KEEP": 68,
+    "SIMPLIFY": 17,
+    "MERGE": 10,
+    "DEFER": 5,
+    "REPLACE": 0,
+    "REMOVE": 0
+  },
+  "scope": {
+    "branch": "mission-2.4-dev",
+    "baseline_branch": "mission-2.3-rc",
+    "baseline_version": "2.3.0-rc.3",
+    "platform": "Windows",
+    "date": "2026-12-15 PST",
+    "pstack_codex": "0.15.51",
+    "models_launched": 0,
+    "global_changes": 0
+  },
+  "mode_chars": 2561
+}

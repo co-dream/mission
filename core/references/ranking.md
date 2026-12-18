@@ -1,0 +1,8 @@
+# Level 2 自動調整
+
+- SQLite 及 Markdown 放 ~/.mission/learning。經驗按項目、平台、類別、版本、問題及解法去重。一次有效 Candidate，三個獨立任務 Verified，至少五次兼反例測試 Mature。版本唔吻合、資料超過 90 日、未知版本或遇反證則查詢時停用。已核實失效 Archived。Markdown 係當時快照，推薦以當前查詢結果為準。
+- 按原訂 pstack 角色次序填 candidates，每項例如 {"host":"codex","model":"gpt-6.3-astra","effort":"high","runtime":"win-cli0.177-pstack0.15.51","tools":["read"],"available":true,"permitted":true,"quota_ok":true,"budget_ok":true}。四項布林必須依本輪工具、帳戶、額度、預算及權限核實，未知唔當 true。型號及 effort 要同該平台實際支援一致。冇派工需要就保留空陣列，由主 Agent 完成。
+- policy 為 auto、quality、economy、manual。簡單任務 Auto 比例為 45/10/10/10/25，其他 Auto 分配 55% 能力、15% 項目熟悉度、10% 穩定、10% 速度、10% 成本。context、stability、speed、economy 係可選 0–100 有據評分，無資料中性 50。三次可比成功數據後，時間及平台報告成本採歷史中位數比較。能力按同類、同難度、近 90 日可歸因任務數 0–2、3–9、10+，公開／本機盲測／實戰上限分別 70/20/10、45/25/30、20/25/55；樣本不足部分回到中性分，唔虛構表現。confidence 代表有效權重，唔係成功概率。無可比證據照原角色次序。寫作唔拿無關公開分數代替粵語能力。
+- manual 或指定模型填 only，例如 codex/gpt-6.3-astra/high。不可自行換席。跨平台只可依 controls.md 雙重授權後設 cross_host=true、hybrid_approved=true。先檢查任務能否由主 Agent 處理，再按每個獲批角色分別讀取推薦，派前重核資格。用實際宿主派工工具按 selected 啟動，冇對應工具或模型就 BLOCKED。不可代改主對話、Max 升級條件、固定評審席、用戶指定及平台限制。若已確認原任務無繼續運行，先將失敗席加入 unavailable，再用 python -B scripts/coach.py suggest $context 重新評估獲批候選，唔重派未確認狀態嘅任務。程式只選擇，實際派工同核對回報由 Mission 主持者做。
+- 只喺用戶開啟外部資料後，每日首個獲准可寫任務用公開 MyPriors snapshot，只 GET 固定網址，唔傳本機資料。僅用同型號、同 effort、較高較好嘅百分比，按項目取中位數，同 benchmark 唔重算。無資料或超過七天就忽略。可手動執行 coach.py refresh。唔安裝 MCP。
+- 已獲批嘅盲測預先固定輸入、答案同評分。把真實回覆放 report.suite，例如 {"host":"cc","model":"claude-opus-5-5","effort":"high","verified":true,"cases":[{"input":"fixed-case-v1","expected":84,"actual":84}]}。只可用獨立驗證過嘅模型、原始輸出及標準答案。finish 時自動逐題精確比較並按題目雜湊去重，唔保存原題到共用庫。另可用 coach.py evaluate $file，檔案含 context 同 suite。EVALUATION BLOCKED 代表評測未入庫，唔影響任務收據；核對後用 evaluate 補交。未批准新模型用量唔自動跑付費評測。
