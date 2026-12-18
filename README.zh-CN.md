@@ -140,7 +140,7 @@ python -B core/scripts/preferences.py cc --mode hybrid
 
 在本机验收的 pstack 0.15.51 中，Mission 登记了 60 个独立 Skill 中的 17 个。五种模式直接提及 9 个，另有 1 个用于返修、7 个列入兼容及后备对照。实际使用情况以任务记录为准。
 
-[工作流程与 24 个模块](docs/pstack-workflows.md) · [安装 pstack](INSTALL.md#pstack) · [后备流程](core/references/fallback.md)
+[架构与流程图（英文）](docs/architecture.md) · [工作流程与 24 个模块](docs/pstack-workflows.md) · [安装 pstack](INSTALL.md#pstack) · [后备流程](core/references/fallback.md)
 
 <a id="settings"></a>
 ## 设置与恢复

@@ -140,7 +140,7 @@ Model settings determine who can work. The workflow determines what to deliver, 
 
 With the tested pstack 0.15.51 installation, Mission mapped 17 of 60 standalone skills. The five workflows name nine directly. One supports repair and seven appear in compatibility and fallback mappings. Check the task record for actual use.
 
-[Workflow map and 24 modules (Traditional Chinese)](docs/pstack-workflows.md) · [Install pstack](INSTALL.md#pstack) · [Fallback](core/references/fallback.md)
+[Workflow map and 24 modules (English)](docs/architecture.md) · [Traditional Chinese](docs/pstack-workflows.md) · [Install pstack](INSTALL.md#pstack) · [Fallback](core/references/fallback.md)
 
 <a id="settings"></a>
 ## Settings and recovery

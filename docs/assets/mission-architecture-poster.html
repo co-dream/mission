@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1600, initial-scale=1.0">
+<title>Mission v2.4.0 — Architecture & Workflow</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    width: 1600px;
+    height: 900px;
+    overflow: hidden;
+    background-color: #0B0F17;
+    background-image:
+      radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.10), transparent 38%),
+      radial-gradient(circle at 82% 86%, rgba(167, 139, 250, 0.10), transparent 40%),
+      radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 24px 24px;
+    color: #F8FAFC;
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    padding: 36px 44px 30px 44px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .mono {
+    font-family: "Cascadia Code", "Consolas", "SFMono-Regular", Menlo, monospace;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  }
+
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 6px;
+  }
+
+  .brand-title {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+  }
+
+  .ver-badge {
+    font-size: 14px;
+    font-weight: 700;
+    color: #38BDF8;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    color: #94A3B8;
+    font-weight: 500;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 6px;
+  }
+
+  .pill {
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #263248;
+    background: rgba(18, 24, 38, 0.9);
+    color: #E2E8F0;
+  }
+
+  .pill-mit {
+    border-color: rgba(52, 211, 153, 0.35);
+    color: #6EE7B7;
+    background: rgba(16, 185, 129, 0.10);
+  }
+
+  /* Band 1: Architecture Inputs */
+  .top-grid {
+    display: grid;
+    grid-template-columns: 1.18fr 1fr 1.18fr;
+    gap: 18px;
+    margin-top: 20px;
+  }
+
+  .info-card {
+    background: rgba(18, 24, 38, 0.88);
+    border: 1px solid #233046;
+    border-radius: 14px;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .card-kicker {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #7DD3FC;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .card-kicker span.muted {
+    color: #94A3B8;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: none;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .chip {
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 8px;
+    background: #1A2336;
+    border: 1px solid #2C3B57;
+    color: #F1F5F9;
+  }
+
+  .chip code {
+    color: #7DD3FC;
+    font-weight: 700;
+    margin-left: 5px;
+  }
+
+  .chip-violet {
+    border-color: rgba(167, 139, 250, 0.35);
+    background: rgba(139, 92, 246, 0.12);
+    color: #DDD6FE;
+  }
+
+  .info-note {
+    font-size: 13px;
+    color: #94A3B8;
+    line-height: 1.38;
+    margin-top: auto;
+  }
+
+  /* Band 2: Staged Pipeline */
+  .pipeline-section {
+    margin-top: 20px;
+    background: rgba(15, 21, 33, 0.78);
+    border: 1px solid #233046;
+    border-radius: 16px;
+    padding: 20px 22px 18px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .section-title {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #E2E8F0;
+  }
+
+  .section-sub {
+    font-size: 13.5px;
+    color: #94A3B8;
+  }
+
+  .stages-row {
+    display: grid;
+    grid-template-columns: 1fr 78px 1fr 28px 1fr 28px 1.12fr 28px 1fr;
+    align-items: stretch;
+  }
+
+  .stage-card {
+    background: #141C2E;
+    border: 1px solid #283652;
+    border-radius: 14px;
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+  }
+
+  .stage-card.s-plan {
+    border-top: 3px solid #38BDF8;
+  }
+  .stage-card.s-exec {
+    border-top: 3px solid #60A5FA;
+  }
+  .stage-card.s-verify {
+    border-top: 3px solid #34D399;
+  }
+  .stage-card.s-review {
+    border-top: 3px solid #A78BFA;
+    background: linear-gradient(180deg, rgba(139, 92, 246, 0.10) 0%, #141C2E 42%);
+  }
+  .stage-card.s-deliver {
+    border-top: 3px solid #2DD4BF;
+  }
+
+  .stage-num {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #94A3B8;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .opt-tag {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #C4B5FD;
+    background: rgba(167, 139, 250, 0.16);
+    border: 1px solid rgba(167, 139, 250, 0.35);
+    padding: 2px 7px;
+    border-radius: 999px;
+    letter-spacing: 0.03em;
+  }
+
+  .stage-name {
+    font-size: 19px;
+    font-weight: 800;
+    color: #FFFFFF;
+    letter-spacing: -0.01em;
+  }
+
+  .stage-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 2px;
+  }
+
+  .stage-list li {
+    font-size: 13.5px;
+    line-height: 1.42;
+    color: #CBD5E1;
+    padding-left: 14px;
+    position: relative;
+  }
+
+  .stage-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #64748B;
+  }
+
+  .stage-card.s-plan .stage-list li::before { background: #38BDF8; }
+  .stage-card.s-exec .stage-list li::before { background: #60A5FA; }
+  .stage-card.s-verify .stage-list li::before { background: #34D399; }
+  .stage-card.s-review .stage-list li::before { background: #A78BFA; }
+  .stage-card.s-deliver .stage-list li::before { background: #2DD4BF; }
+
+  .stage-foot {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(148, 163, 184, 0.18);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #94A3B8;
+  }
+
+  .verdict-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+  }
+
+  .v-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 7px;
+    border-radius: 6px;
+  }
+
+  .v-pass { background: rgba(16, 185, 129, 0.16); color: #6EE7B7; border: 1px solid rgba(52, 211, 153, 0.3); }
+  .v-fail { background: rgba(244, 63, 94, 0.16); color: #FDA4AF; border: 1px solid rgba(251, 113, 133, 0.3); }
+  .v-blk  { background: rgba(245, 158, 11, 0.16); color: #FCD34D; border: 1px solid rgba(251, 191, 36, 0.3); }
+  .v-dec  { background: rgba(56, 189, 248, 0.16); color: #7DD3FC; border: 1px solid rgba(56, 189, 248, 0.3); }
+
+  /* Connectors */
+  .connector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .gate-connector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 4px;
+  }
+
+  .gate-pill {
+    background: rgba(245, 158, 11, 0.16);
+    border: 1.5px solid rgba(245, 158, 11, 0.65);
+    color: #FDE68A;
+    border-radius: 10px;
+    padding: 8px 6px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: 0.04em;
+    width: 68px;
+    box-shadow: 0 0 18px rgba(245, 158, 11, 0.15);
+  }
+
+  .gate-sub {
+    font-size: 10.5px;
+    color: #FBBF24;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  /* Repair Loop Banner */
+  .repair-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(30, 41, 59, 0.65);
+    border: 1px dashed rgba(148, 163, 184, 0.30);
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-size: 13.5px;
+    color: #CBD5E1;
+  }
+
+  .repair-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+  }
+
+  .repair-tag {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #FDE68A;
+    background: rgba(245, 158, 11, 0.15);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    padding: 3px 9px;
+    border-radius: 6px;
+    letter-spacing: 0.04em;
+  }
+
+  .repair-right {
+    color: #94A3B8;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 14px;
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+    font-size: 14px;
+    color: #94A3B8;
+  }
+
+  .proof-items {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    color: #E2E8F0;
+    font-weight: 600;
+  }
+
+  .proof-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #34D399;
+    display: inline-block;
+    margin-right: 7px;
+    vertical-align: middle;
+  }
+
+  .tribute {
+    color: #CBD5E1;
+    font-weight: 600;
+  }
+
+  .tribute strong {
+    color: #7DD3FC;
+  }
+</style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div>
+      <div class="brand-row">
+        <div class="brand-title">MISSION</div>
+        <div class="ver-badge mono">v2.4.0</div>
+      </div>
+      <div class="subtitle">Staged AI Task Workflow Skill. Plan first, separate real evidence, and optionally blind-review across model families.</div>
+    </div>
+    <div class="header-right">
+      <div class="pill pill-mit mono">MIT License</div>
+      <div class="pill mono">github.com/co-dream/mission</div>
+    </div>
+  </div>
+
+  <!-- BAND 1: ENTRY & ROUTING -->
+  <div class="top-grid">
+    <div class="info-card">
+      <div class="card-kicker">
+        <span>Supported Hosts</span>
+        <span class="muted">Install any 1, or 2+ for Hybrid</span>
+      </div>
+      <div class="chips">
+        <div class="chip">Codex <code class="mono">$mission</code></div>
+        <div class="chip">Claude Code <code class="mono">/mission</code></div>
+        <div class="chip">Antigravity <code class="mono">/mission</code></div>
+      </div>
+      <div class="info-note">Each platform installs independently. You do not need all three tools to run Mission.</div>
+    </div>
+
+    <div class="info-card">
+      <div class="card-kicker">
+        <span>5 Task Workflows</span>
+        <span class="muted">Matched to deliverable</span>
+      </div>
+      <div class="chips">
+        <div class="chip mono">lite</div>
+        <div class="chip mono">full</div>
+        <div class="chip mono">research</div>
+        <div class="chip mono">strategy</div>
+        <div class="chip mono">investigate</div>
+      </div>
+      <div class="info-note">Controls what must be checked, tested, and independently reviewed before closing.</div>
+    </div>
+
+    <div class="info-card">
+      <div class="card-kicker">
+        <span>Routing &amp; pstack Pairing</span>
+        <span class="muted">Optional upstream</span>
+      </div>
+      <div class="chips">
+        <div class="chip mono">single</div>
+        <div class="chip mono">smart</div>
+        <div class="chip mono">manual</div>
+        <div class="chip chip-violet mono">hybrid</div>
+        <div class="chip chip-violet">pstack + fallback</div>
+      </div>
+      <div class="info-note">Maps compatible <span class="mono">@poteto/pstack</span> engineering skills, with built-in fallbacks when absent.</div>
+    </div>
+  </div>
+
+  <!-- BAND 2: 5-STAGE WORKFLOW PIPELINE -->
+  <div class="pipeline-section">
+    <div class="section-head">
+      <div class="section-title">How a Mission Task Runs End-to-End</div>
+      <div class="section-sub">Stop agents from rushing edits or grading their own homework</div>
+    </div>
+
+    <div class="stages-row">
+      <!-- Stage 1 -->
+      <div class="stage-card s-plan">
+        <div class="stage-num mono"><span>STAGE 01</span></div>
+        <div class="stage-name">Plan &amp; Lock</div>
+        <ul class="stage-list">
+          <li>Select workflow mode &amp; risk level</li>
+          <li>Propose exact scope, examples &amp; counterexamples</li>
+          <li>Define checks, budget &amp; stop conditions</li>
+        </ul>
+        <div class="stage-foot mono">Read-only · No edits yet</div>
+      </div>
+
+      <!-- Human Approval Gate -->
+      <div class="gate-connector">
+        <svg width="26" height="16" viewBox="0 0 26 16" fill="none">
+          <path d="M1 8H23M23 8L16 2M23 8L16 14" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="gate-pill">HUMAN<br>GATE</div>
+        <div class="gate-sub">Approve plan<br>before start</div>
+      </div>
+
+      <!-- Stage 2 -->
+      <div class="stage-card s-exec">
+        <div class="stage-num mono"><span>STAGE 02</span></div>
+        <div class="stage-name">Execute</div>
+        <ul class="stage-list">
+          <li>Run work in approved scope only</li>
+          <li>Respect host mode (<span class="mono">single</span> / <span class="mono">smart</span> / <span class="mono">hybrid</span>)</li>
+          <li>Preserve every artifact version &amp; receipt</li>
+        </ul>
+        <div class="stage-foot mono">Bounded work · Logged seats</div>
+      </div>
+
+      <!-- Arrow -->
+      <div class="connector">
+        <svg width="24" height="16" viewBox="0 0 24 16" fill="none">
+          <path d="M1 8H21M21 8L14 2M21 8L14 14" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <!-- Stage 3 -->
+      <div class="stage-card s-verify">
+        <div class="stage-num mono"><span>STAGE 03</span></div>
+        <div class="stage-name">Verify</div>
+        <ul class="stage-list">
+          <li>Run locked acceptance tests &amp; regression checks</li>
+          <li>Record <span class="mono">passed</span>, <span class="mono">skipped</span> &amp; <span class="mono">failed</span> separately</li>
+          <li>Re-verify fresh after any code change</li>
+        </ul>
+        <div class="stage-foot mono">Evidence &gt; claims</div>
+      </div>
+
+      <!-- Arrow -->
+      <div class="connector">
+        <svg width="24" height="16" viewBox="0 0 24 16" fill="none">
+          <path d="M1 8H21M21 8L14 2M21 8L14 14" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <!-- Stage 4 -->
+      <div class="stage-card s-review">
+        <div class="stage-num mono">
+          <span>STAGE 04</span>
+          <span class="opt-tag">HYBRID / R3</span>
+        </div>
+        <div class="stage-name">Blind Review</div>
+        <ul class="stage-list">
+          <li>Different model family (e.g., Codex builds, Claude reviews)</li>
+          <li>Receives anonymized packet &amp; locks draft <strong>before</strong> seeing tests</li>
+          <li>Runs independent counterexample challenge</li>
+        </ul>
+        <div class="stage-foot mono">Cross-family isolation</div>
+      </div>
+
+      <!-- Arrow -->
+      <div class="connector">
+        <svg width="24" height="16" viewBox="0 0 24 16" fill="none">
+          <path d="M1 8H21M21 8L14 2M21 8L14 14" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <!-- Stage 5 -->
+      <div class="stage-card s-deliver">
+        <div class="stage-num mono"><span>STAGE 05</span></div>
+        <div class="stage-name">Deliver &amp; Audit</div>
+        <ul class="stage-list">
+          <li>Report exact results, proofs &amp; remaining gaps</li>
+          <li>Run <span class="mono">status</span> / <span class="mono">audit</span> anytime for task history</li>
+        </ul>
+        <div class="verdict-row mono">
+          <span class="v-badge v-pass">PASS</span>
+          <span class="v-badge v-fail">FAIL</span>
+          <span class="v-badge v-blk">BLOCKED</span>
+          <span class="v-badge v-dec">NEEDS DECISION</span>
+        </div>
+        <div class="stage-foot mono">Explicit closure only</div>
+      </div>
+    </div>
+
+    <!-- Repair Loop Strip -->
+    <div class="repair-bar">
+      <div class="repair-left">
+        <span class="repair-tag mono">BOUNDED REPAIR LOOP</span>
+        <span>If Verify or Blind Review finds a defect, route back to Execute and re-verify from scratch.</span>
+      </div>
+      <div class="repair-right mono">Default repairs: 0 · Max pre-approved: 5 · Missing prerequisites → BLOCKED</div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="proof-items">
+      <span><span class="proof-dot"></span>Python 3.10+ · Zero pip deps</span>
+      <span><span class="proof-dot"></span>755 offline tests</span>
+      <span><span class="proof-dot"></span>Docs: EN · 繁中 · 简中</span>
+    </div>
+    <div class="tribute">Built in tribute to <strong>@poteto</strong>'s pstack · Open-sourced under MIT</div>
+  </div>
+
+</body>
+</html>
