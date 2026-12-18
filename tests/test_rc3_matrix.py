@@ -90,7 +90,9 @@ class Matrix(unittest.TestCase):
 
     def test_help(self):
         for host in ('codex','cc','gemini'):
-            for name,word in [('cost','on-demand'),('evolve','compare'),('faq','中斷'),('pstack','strict')]:
+            for name,word in [('cost','on-demand'),('evolve','compare'),('faq','interrupted'),('pstack','strict')]:
                 with self.subTest(host=host,name=name):
                     self.assertIn(word,guide.render(host,name))
                     self.assertIn(('$' if host=='codex' else '/')+'mission help '+name,guide.render(host,'topics'))
+            self.assertIn('中斷',guide.render(host,'faq','zh-hk'))
+            self.assertIn('中断',guide.render(host,'faq','zh-cn'))

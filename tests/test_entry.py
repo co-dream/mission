@@ -21,6 +21,15 @@ class Entry(unittest.TestCase):
                 self.assertNotIn('cost',output)
                 for page in guide.PAGES:
                     self.assertTrue(guide.render(h,page))
+                for lang,marker in [('en','Try asking'),('zh-hk','試下照打'),('zh-cn','试下照打')]:
+                    lang_out=subprocess.check_output([sys.executable,'-X','utf8','-I','-B',script,h,'--lang',lang],
+                        cwd=d,env=dict(os.environ,MISSION_HOME=d),encoding='utf8')
+                    self.assertIn(marker,lang_out)
+                    self.assertIn(('$' if h=='codex' else '/')+'mission status',lang_out)
+                    self.assertEqual(lang_out.count('  '),3)
+                    self.assertNotIn('cost',lang_out.lower())
+                    for page in guide.PAGES:
+                        self.assertTrue(guide.render(h,page,lang))
             self.assertEqual(list(Path(d).iterdir()),[])
         self.assertNotIn('panel',guide.render('cc','commands').lower())
 
